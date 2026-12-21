@@ -237,100 +237,88 @@ export const customerQuote = {
 
 // Security and compliance: the Enterprise controls government teams buy.
 
-export const airGappedCard = {
-  title: "Air-gapped deployment",
-  description:
-    "Install and run with no internet connection. Nothing is sent to Langfuse.",
-  href: AIR_GAPPED_HREF,
-  hub: "Your network",
-  chips: [
-    "Langfuse Web",
-    "Worker",
-    "Postgres",
-    "ClickHouse",
-    "Redis",
-    "Blob storage",
+// Security and compliance grid, three cards per row; only the first row has drawings.
+export const securityRows: SecurityCard[][] = [
+  [
+    {
+      title: "Air-gapped deployment",
+      description:
+        "Install and run with no internet connection. Nothing is sent to Langfuse.",
+      href: AIR_GAPPED_HREF,
+      sketch: {
+        kind: "agents",
+        agents: ["Langfuse", "ClickHouse", "Postgres"],
+        result: "your network",
+      },
+    },
+    {
+      title: "Validated cryptography",
+      description:
+        "Runs on FIPS 140-3 validated modules, and refuses to start without them.",
+      href: "/self-hosting/configuration/fips-mode",
+      sketch: {
+        kind: "keys",
+        group: "startup",
+        heading: "FIPS check",
+        rows: [
+          { label: "cmvp #5573", value: "approved", tone: "ok" },
+          { label: "cmvp #5247", value: "approved", tone: "ok" },
+          { label: "md5", value: "refused", tone: "error" },
+        ],
+      },
+    },
+    {
+      title: "Hardened images",
+      description:
+        "Iron Bank-hardened Red Hat UBI 9, non-root, no package manager.",
+      href: "/self-hosting/configuration/hardening#hardened-images",
+      sketch: {
+        kind: "models",
+        rows: [
+          { label: "ubi9", on: true },
+          { label: "non-root", on: true },
+          { label: "package manager", on: false },
+        ],
+      },
+    },
   ],
-};
-
-// What a security review checks first.
-export const featureCardsReview: SecurityCard[] = [
-  {
-    title: "Validated cryptography",
-    description:
-      "Runs on FIPS 140-3 validated modules, and refuses to start without them.",
-    href: "/self-hosting/configuration/fips-mode",
-    sketch: {
-      kind: "keys",
-      group: "startup",
-      heading: "FIPS check",
-      rows: [
-        { label: "cmvp #5573", value: "approved", tone: "ok" },
-        { label: "cmvp #5247", value: "approved", tone: "ok" },
-        { label: "md5", value: "refused", tone: "error" },
-      ],
+  [
+    {
+      title: "Zero telemetry",
+      description:
+        "Government deployments never send telemetry. No vendor access.",
+      href: "/self-hosting/security/telemetry#can-i-disable-telemetry",
     },
-  },
-  {
-    title: "Hardened images",
-    description:
-      "Iron Bank-hardened Red Hat UBI 9, non-root, no package manager.",
-    href: "/self-hosting/configuration/hardening#hardened-images",
-    sketch: {
-      kind: "models",
-      rows: [
-        { label: "ubi9", on: true },
-        { label: "non-root", on: true },
-        { label: "package manager", on: false },
-      ],
+    {
+      title: "Project-level RBAC",
+      description: "Roles per project, so teams only see their own traces.",
+      href: "/docs/administration/rbac",
     },
-  },
-  {
-    title: "Zero telemetry",
-    description:
-      "Government deployments never send telemetry. No vendor access.",
-    href: "/self-hosting/security/telemetry#can-i-disable-telemetry",
-    sketch: {
-      kind: "hosting",
-      options: [
-        { label: "Telemetry", detail: "none", tone: "error" },
-        { label: "Vendors", detail: "no access", tone: "error" },
-      ],
+    {
+      title: "Audit logs",
+      description: "Who changed and who read what, including trace access.",
+      href: "/docs/administration/audit-logs",
     },
-  },
-];
-
-export const featureCardsAccess: SecurityCard[] = [
-  {
-    title: "Project-level RBAC",
-    description: "Roles per project, so teams only see their own traces.",
-    href: "/docs/administration/rbac",
-  },
-  {
-    title: "Audit logs",
-    description: "Who changed and who read what, including trace access.",
-    href: "/docs/administration/audit-logs",
-  },
-  {
-    title: "SCIM and IAM auth",
-    description:
-      "Users from your identity provider, IAM roles instead of keys.",
-    href: "/docs/administration/scim-and-org-api",
-  },
-];
-
-export const featureCardsOperate: SecurityCard[] = [
-  {
-    title: "Hardening",
-    description:
-      "SSO-only sign-in, session lifetimes, outbound allowlists and retention.",
-    href: "/self-hosting/configuration/hardening",
-  },
-  {
-    title: "Support",
-    description: "Named engineers in a dedicated Slack or Teams channel.",
-    href: "/support",
-  },
+  ],
+  [
+    {
+      title: "SCIM and IAM auth",
+      description:
+        "Users from your identity provider, IAM roles instead of keys.",
+      href: "/docs/administration/scim-and-org-api",
+    },
+    {
+      title: "Support",
+      description: "Named engineers in a dedicated Slack or Teams channel.",
+      href: "/support",
+    },
+    {
+      title: "Hardening guide",
+      description:
+        "SSO-only sign-in, session lifetimes, outbound allowlists and retention.",
+      href: "/self-hosting/configuration/hardening",
+    },
+  ],
 ];
 
 // Get started: three steps to the Government edition.

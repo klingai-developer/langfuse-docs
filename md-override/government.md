@@ -20,7 +20,7 @@ Used by GovTech Singapore, Allocore, Arizona State University, the Town of Cary 
 - **Govern AI at the entry point.** Route every model call from your apps and coding agents through the [AI Gateway](/docs/gateway/overview) on your infrastructure, with per-key [model access](/docs/gateway/features/models), [budgets](/docs/gateway/features/budgets) and [guardrails](/docs/gateway/features/guardrails).
 - **Built for highest security requirements.** Every component runs [air-gapped](/resources/engineering/air-gapped-llm-observability) in your network, on [FIPS validated cryptographic modules](/self-hosting/configuration/fips-mode). No telemetry, and an [MIT-licensed core](/handbook/chapters/open-source) your assessor can read.
 
-## Enterprise security and compliance
+## Built for enterprise security and compliance
 
 - **[Air-gapped deployment](/resources/engineering/air-gapped-llm-observability):** Install and run with no internet connection. Nothing is sent to Langfuse.
 - **[Validated cryptography](/self-hosting/configuration/fips-mode):** Runs on FIPS 140-3 validated modules, and refuses to start without them.
@@ -29,8 +29,8 @@ Used by GovTech Singapore, Allocore, Arizona State University, the Town of Cary 
 - **[Project-level RBAC](/docs/administration/rbac):** Roles per project, so teams only see their own traces.
 - **[Audit logs](/docs/administration/audit-logs):** Who changed and who read what, including trace access.
 - **[SCIM and IAM auth](/docs/administration/scim-and-org-api):** Users from your identity provider, IAM roles instead of keys.
-- **[Hardening](/self-hosting/configuration/hardening):** SSO-only sign-in, session lifetimes, outbound allowlists and retention.
 - **[Support](/support):** Named engineers in a dedicated Slack or Teams channel.
+- **[Hardening guide](/self-hosting/configuration/hardening):** SSO-only sign-in, session lifetimes, outbound allowlists and retention.
 
 ## Self-host Langfuse inside the isolated network
 
