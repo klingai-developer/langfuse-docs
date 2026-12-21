@@ -173,14 +173,17 @@ function PairTable({
   head,
   rows,
   checked,
+  fade = true,
 }: {
   head: [string, string];
   rows: PanelRow[];
   /** Puts a green check before each value. */
   checked?: boolean;
+  /** Fades the table out toward the bottom; turn off when every row fits. */
+  fade?: boolean;
 }) {
   return (
-    <div className={cn(g.appTable, styles.pairTable, g.appFade)}>
+    <div className={cn(g.appTable, styles.pairTable, fade && g.appFade)}>
       <div className={cn(g.appRow, g.appRowHead)}>
         <span>{head[0]}</span>
         <span>{head[1]}</span>
@@ -310,7 +313,12 @@ function ReviewPanel() {
       <div className={cn(g.appBody, styles.panelBody)}>
         <Stats stats={reviewStats} />
         <Section title="Evidence" note="What assessors check">
-          <PairTable head={["Check", "Result"]} rows={reviewRows} checked />
+          <PairTable
+            head={["Check", "Result"]}
+            rows={reviewRows}
+            checked
+            fade={false}
+          />
         </Section>
       </div>
     </>

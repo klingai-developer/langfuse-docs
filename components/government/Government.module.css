@@ -117,9 +117,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
-/* Shorter than the /gateway screens, whose lists are longer. */
+/* Shorter than the /gateway screens, whose lists are longer; fits the five review rows. */
 .panelBody.panelBody {
-  height: 440px;
+  height: 466px;
 }
 
 /* Value cell of the pair table: an optional check, then the chip. */
