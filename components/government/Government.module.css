@@ -121,3 +121,59 @@
 .panelBody.panelBody {
   height: 440px;
 }
+
+/* Value cell of the pair table: an optional check, then the chip. */
+.pairValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkIcon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--color-green-600);
+}
+
+/* A small chart beside a stat value. */
+.statRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Sits on the baseline of the 24px value in its 30px line. */
+.statChart {
+  flex: none;
+  margin-bottom: 7px;
+  overflow: visible;
+}
+
+.chartSoft {
+  fill: var(--app-data-soft);
+}
+
+.chartStrong {
+  fill: var(--app-data);
+}
+
+.chartGrid {
+  fill: none;
+  stroke: var(--app-grid);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--app-data);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chartDot {
+  fill: var(--app-data);
+}

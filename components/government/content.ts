@@ -199,6 +199,10 @@ export const gatewayStats = [
   { label: "Blocked today", value: "12" },
 ];
 
+// Chart shapes beside the gateway stats: the active-key trend from 0 to 1, and blocked requests per hour (they sum to "Blocked today").
+export const activeKeysTrend = [0.2, 0.3, 0.3, 0.5, 0.6, 0.85, 1];
+export const blockedByHour = [0, 1, 0, 2, 1, 3, 0, 1, 2, 0, 1, 1];
+
 export const gatewayKeys: PanelRow[] = [
   { label: "eligibility-service", value: "$1,000 / month" },
   { label: "contractor-temp", value: "revoked", flag: true },
@@ -273,13 +277,11 @@ export const featureCardsReview: SecurityCard[] = [
       "Iron Bank-hardened Red Hat UBI 9, non-root, no package manager.",
     href: "/self-hosting/configuration/hardening#hardened-images",
     sketch: {
-      kind: "keys",
-      group: "registry",
-      heading: "Image",
+      kind: "models",
       rows: [
-        { label: "base", value: "ubi9, iron bank", tone: "ok" },
-        { label: "user", value: "non-root", tone: "ok" },
-        { label: "package manager", value: "none", tone: "ok" },
+        { label: "ubi9", on: true },
+        { label: "non-root", on: true },
+        { label: "package manager", on: false },
       ],
     },
   },
@@ -289,13 +291,10 @@ export const featureCardsReview: SecurityCard[] = [
       "Government deployments never send telemetry. No vendor access.",
     href: "/self-hosting/security/telemetry#can-i-disable-telemetry",
     sketch: {
-      kind: "keys",
-      group: "outbound",
-      heading: "To Langfuse",
-      rows: [
-        { label: "telemetry", value: "never", tone: "ok" },
-        { label: "vendor access", value: "none", tone: "ok" },
-        { label: "connection back", value: "none", tone: "ok" },
+      kind: "hosting",
+      options: [
+        { label: "Telemetry", detail: "none", tone: "error" },
+        { label: "Vendors", detail: "no access", tone: "error" },
       ],
     },
   },
@@ -400,11 +399,10 @@ export const faqs: FAQItem[] = [
 ];
 
 export const newsletterSketch = {
-  kind: "keys",
-  group: "langfuse",
-  heading: "Newsletter",
-  rows: [
-    { label: "features", value: "new", tone: "ok" },
-    { label: "releases", value: "new", tone: "ok" },
+  kind: "hosting",
+  dots: false,
+  options: [
+    { label: "New", detail: "features" },
+    { label: "New", detail: "releases" },
   ],
 } satisfies FeatureSketch;

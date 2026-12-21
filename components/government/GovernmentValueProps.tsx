@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 import {
   Bot,
+  CircleCheck,
   FileSearch,
   Fan,
   Plus,
@@ -22,6 +23,8 @@ import gatewayStyles from "@/components/gateway/Gateway.module.css";
 import { CornerBox } from "@/components/ui/corner-box";
 import { cn } from "@/lib/utils";
 import {
+  activeKeysTrend,
+  blockedByHour,
   evalRuns,
   evalScores,
   evalStats,
@@ -169,9 +172,12 @@ function EvalsPanel() {
 function PairTable({
   head,
   rows,
+  checked,
 }: {
   head: [string, string];
   rows: PanelRow[];
+  /** Puts a green check before each value. */
+  checked?: boolean;
 }) {
   return (
     <div className={cn(g.appTable, styles.pairTable, g.appFade)}>
@@ -182,8 +188,94 @@ function PairTable({
       {rows.map((row) => (
         <div key={row.label} className={g.appRow}>
           <span>{row.label}</span>
-          <span>
+          <span className={styles.pairValue}>
+            {checked && (
+              <CircleCheck aria-hidden className={styles.checkIcon} />
+            )}
             <Chip revoked={row.flag}>{row.value}</Chip>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Small chart beside a stat value: a trend line, or bars with the tallest one strong. */
+function StatChart({ kind }: { kind: "line" | "bars" }) {
+  const W = 96;
+  const H = 22;
+  if (kind === "bars") {
+    const max = Math.max(...blockedByHour);
+    const bw = 6;
+    const gap = (W - bw * blockedByHour.length) / (blockedByHour.length - 1);
+    return (
+      <svg
+        aria-hidden
+        className={styles.statChart}
+        width={W}
+        height={H}
+        viewBox={`0 0 ${W} ${H}`}
+      >
+        {blockedByHour.map((v, i) => {
+          const h = Math.max(2, (v / max) * H);
+          return (
+            <rect
+              key={i}
+              x={i * (bw + gap)}
+              y={H - h}
+              width={bw}
+              height={h}
+              rx={1}
+              className={v === max ? styles.chartStrong : styles.chartSoft}
+            />
+          );
+        })}
+      </svg>
+    );
+  }
+  const pad = 3;
+  const last = activeKeysTrend.length - 1;
+  const x = (i: number) => pad + (i * (W - pad * 2)) / last;
+  const y = (v: number) => H - pad - v * (H - pad * 2);
+  const d = activeKeysTrend
+    .map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`)
+    .join("");
+  return (
+    <svg
+      aria-hidden
+      className={styles.statChart}
+      width={W}
+      height={H}
+      viewBox={`0 0 ${W} ${H}`}
+    >
+      <path d={`M0 ${pad}H${W}M0 ${H / 2}H${W}`} className={styles.chartGrid} />
+      <path d={d} className={styles.chartLine} />
+      <circle
+        cx={x(last)}
+        cy={y(activeKeysTrend[last])}
+        r={3}
+        className={styles.chartDot}
+      />
+    </svg>
+  );
+}
+
+/** Stat tiles with a small chart beside each value. */
+function ChartStats({
+  stats,
+  charts,
+}: {
+  stats: { label: string; value: string }[];
+  charts: ("line" | "bars")[];
+}) {
+  return (
+    <div className={g.appStats}>
+      {stats.map((stat, i) => (
+        <div key={stat.label} className={g.appStat}>
+          <span className={g.appStatLabel}>{stat.label}</span>
+          <span className={styles.statRow}>
+            <span className={g.appStatValue}>{stat.value}</span>
+            <StatChart kind={charts[i]} />
           </span>
         </div>
       ))}
@@ -199,7 +291,7 @@ function GatewayPanel() {
         <Chip>self-hosted</Chip>
       </ScreenHeader>
       <div className={cn(g.appBody, styles.panelBody)}>
-        <Stats stats={gatewayStats} />
+        <ChartStats stats={gatewayStats} charts={["line", "bars"]} />
         <Section title="Keys" note="Per-key budget">
           <PairTable head={["Key", "Budget"]} rows={gatewayKeys} />
         </Section>
@@ -218,7 +310,7 @@ function ReviewPanel() {
       <div className={cn(g.appBody, styles.panelBody)}>
         <Stats stats={reviewStats} />
         <Section title="Evidence" note="What assessors check">
-          <PairTable head={["Check", "Result"]} rows={reviewRows} />
+          <PairTable head={["Check", "Result"]} rows={reviewRows} checked />
         </Section>
       </div>
     </>
