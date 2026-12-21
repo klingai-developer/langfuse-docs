@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CornerBox } from "@/components/ui/corner-box";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import { FeatureSketch } from "./GatewayFeatureSketch";
 import {
   updatesSketch,
@@ -19,6 +20,7 @@ export function GatewayUpdateSignup({
   description = "Get an email when we ship new features and providers.",
   note = "Gateway updates only, no spam.",
   sketch = updatesSketch,
+  className,
 }: {
   /** Loops mailing list, as accepted by /api/productUpdateSignup. */
   list?: "product" | "oss" | "gateway";
@@ -26,6 +28,8 @@ export function GatewayUpdateSignup({
   description?: string;
   note?: string;
   sketch?: FeatureSketchData;
+  /** Overrides the section padding, e.g. a smaller top gap after a FAQ. */
+  className?: string;
 }) {
   const status: Record<SignupState, string> = {
     idle: note,
@@ -55,7 +59,7 @@ export function GatewayUpdateSignup({
   return (
     <section
       data-use-case-section="updates"
-      className="px-5 pb-4 pt-28 sm:px-10 sm:pt-40 xl:px-7"
+      className={cn("px-5 pb-4 pt-28 sm:px-10 sm:pt-40 xl:px-7", className)}
     >
       <CornerBox className="grid items-center gap-x-6 px-5 py-10 sm:px-10 sm:py-12 @3xl:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0">
